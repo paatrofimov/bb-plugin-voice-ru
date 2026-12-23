@@ -1,0 +1,59 @@
+{
+  "name": "bb-plugin-voice-ru",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paatrofimov/bb-plugin-voice-ru.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "voice",
+    "russian",
+    "speech-to-text",
+    "transcription",
+    "whisper",
+    "dictation",
+    "codex",
+    "groq",
+    "openai"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Russian Voice",
+    "description": "Dictate in Russian with BB's microphone without accidental English translation, Ukrainian or Icelandic drift, or draft-hint poisoning.",
+    "branding": {
+      "icon": "Mic"
+    },
+    "server": "./server.ts",
+    "host": "./host.ts",
+    "skills": [
+      "skills"
+    ]
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "secondaryCategories": [
+      "utilities"
+    ]
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test voice-logic.test.ts server.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "bb plugin build"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "better-sqlite3": "^13.0.3",
+    "typescript": "^5.7.0"
+  }
+}
